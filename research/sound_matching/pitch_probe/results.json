@@ -1,0 +1,76 @@
+{
+  "plan": {
+    "scope": "development diagnostic, one-note pitch edits only",
+    "seed": 20261212,
+    "cases_per_waveform": 12,
+    "evaluations_allowed": 32,
+    "decisions_allowed": 64,
+    "prior_targets_checked": 2688,
+    "structural_or_audio_duplicates_rejected": 0,
+    "episodes_sha256": "2393d23f13ba291e114bce2cd5016bbfc3ef144848db5fcf7a7cdf1e08e3a231",
+    "inverse_manifest_sha256": "7726c28080cee83b5752a689726241a09b2ff48f86217f6b0e5839b03dab279c",
+    "actor_sha256": "ad5565a7e9482337219b7f470c98a6dafd8ddcad7433f8710c86cd498fcf7922",
+    "driver_sha256": "461952dd67471eff5e170bb418214b612bad821aeff8ac5d8dfcca02f4bdd062"
+  },
+  "manifest_sha256": "fcaab16c530420d2accbf790d61d6b6eeac4dbca4844cdc331762de3a9a0482c",
+  "completion_sha256": "d9606c4ff7dfe160172ca3596fd01ce44851c0b5e2d91e4488c03dd302d1910e",
+  "results": {
+    "pitch-probe": {
+      "cases": 48,
+      "submitted": 48,
+      "errors": 0,
+      "truncated": 0,
+      "invalid_actions": 0,
+      "exact_pitch": 48,
+      "exact_by_waveform": {
+        "sine": 12,
+        "triangle": 12,
+        "saw": 12,
+        "square": 12
+      },
+      "mean_absolute_cents": 0,
+      "median_absolute_cents": 0.0,
+      "max_absolute_cents": 0,
+      "mean_spectral_distance": 0.0,
+      "mean_evaluations": 2.0
+    },
+    "pattern-search": {
+      "cases": 48,
+      "submitted": 48,
+      "errors": 0,
+      "truncated": 0,
+      "invalid_actions": 0,
+      "exact_pitch": 33,
+      "exact_by_waveform": {
+        "sine": 11,
+        "triangle": 9,
+        "saw": 4,
+        "square": 9
+      },
+      "mean_absolute_cents": 330.0625,
+      "median_absolute_cents": 0.0,
+      "max_absolute_cents": 2165,
+      "mean_spectral_distance": 0.6091622381883738,
+      "mean_evaluations": 17.0
+    },
+    "inverse-refine-0": {
+      "cases": 48,
+      "submitted": 48,
+      "errors": 0,
+      "truncated": 0,
+      "invalid_actions": 0,
+      "exact_pitch": 45,
+      "exact_by_waveform": {
+        "sine": 12,
+        "triangle": 12,
+        "saw": 9,
+        "square": 12
+      },
+      "mean_absolute_cents": 54.25,
+      "median_absolute_cents": 0.0,
+      "max_absolute_cents": 1200,
+      "mean_spectral_distance": 0.11393260357481423,
+      "mean_evaluations": 16.75
+    }
+  }
+}

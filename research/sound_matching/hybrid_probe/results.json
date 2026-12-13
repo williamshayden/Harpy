@@ -1,0 +1,540 @@
+{
+  "plan": {
+    "actor_sha256": "33f756b12f711625f7655cca2b65a8d892b948a10bd841617ee808f30033dd78",
+    "baseline": "inverse-refine-0",
+    "candidate_limit": 32,
+    "cases_sha256": "0630aa5385d9863db768a4e9b2f82f09627a0c57db9d555d46fea387f84b2d4d",
+    "decision_limit": 64,
+    "driver_sha256": "eabdf0813b18fd6bd7d6fc6126c3cecdde3551d804641a8e37b63619ea98e932",
+    "inverse_manifest_sha256": "7726c28080cee83b5752a689726241a09b2ff48f86217f6b0e5839b03dab279c",
+    "scope": "Exploratory reuse of the 24 full reconstruction budget cases"
+  },
+  "replayed": true,
+  "overall": {
+    "cases": 24,
+    "spectral_distance": {
+      "baseline_mean": 1.3925031116243838,
+      "hybrid_mean": 0.8336171423957655,
+      "improved": 22,
+      "tied": 2,
+      "worse": 0
+    },
+    "absolute_cents": {
+      "baseline_mean": 271.25,
+      "hybrid_mean": 11.152777777777779,
+      "improved": 22,
+      "tied": 2,
+      "worse": 0,
+      "baseline_exact": 0,
+      "hybrid_exact": 22
+    },
+    "evaluations": {
+      "baseline_mean": 31.916666666666668,
+      "hybrid_mean": 31.916666666666668
+    }
+  },
+  "single": {
+    "cases": 12,
+    "spectral_distance": {
+      "baseline_mean": 0.9919730578849669,
+      "hybrid_mean": 0.5899366081209022,
+      "improved": 12,
+      "tied": 0,
+      "worse": 0
+    },
+    "absolute_cents": {
+      "baseline_mean": 120.08333333333333,
+      "hybrid_mean": 0,
+      "improved": 12,
+      "tied": 0,
+      "worse": 0,
+      "baseline_exact": 0,
+      "hybrid_exact": 12
+    },
+    "evaluations": {
+      "baseline_mean": 31.833333333333332,
+      "hybrid_mean": 31.833333333333332
+    }
+  },
+  "chord": {
+    "cases": 12,
+    "spectral_distance": {
+      "baseline_mean": 1.7930331653638005,
+      "hybrid_mean": 1.0772976766706288,
+      "improved": 10,
+      "tied": 2,
+      "worse": 0
+    },
+    "absolute_cents": {
+      "baseline_mean": 422.4166666666667,
+      "hybrid_mean": 22.305555555555557,
+      "improved": 10,
+      "tied": 2,
+      "worse": 0,
+      "baseline_exact": 0,
+      "hybrid_exact": 10
+    },
+    "evaluations": {
+      "baseline_mean": 32,
+      "hybrid_mean": 32
+    }
+  },
+  "pairs": [
+    {
+      "case": "single-01",
+      "baseline": {
+        "spectral_distance": 0.5910982250069426,
+        "absolute_cents": 25,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.3925738989089848,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 2.5227492853766393,
+        "hybrid_first_distance": 0.4394849377590346,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-01",
+      "baseline": {
+        "spectral_distance": 0.9148654493858929,
+        "absolute_cents": 527.6666666666666,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.6330915529427947,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 1.5442218216380426,
+        "hybrid_first_distance": 0.6378142417724021,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "single-02",
+      "baseline": {
+        "spectral_distance": 0.6520984337105874,
+        "absolute_cents": 28,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.4793201971333521,
+        "absolute_cents": 0,
+        "evaluations": 31
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 5.616133562365186,
+        "hybrid_first_distance": 0.6694962636798562,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-02",
+      "baseline": {
+        "spectral_distance": 3.2466859385440237,
+        "absolute_cents": 613.3333333333334,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.5391654804363079,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 8.225109112892028,
+        "hybrid_first_distance": 2.994934366577277,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "single-03",
+      "baseline": {
+        "spectral_distance": 0.7119722034152797,
+        "absolute_cents": 21,
+        "evaluations": 31
+      },
+      "hybrid": {
+        "spectral_distance": 0.6754446717653195,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 2.3822346922361026,
+        "hybrid_first_distance": 0.6943759667188981,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-03",
+      "baseline": {
+        "spectral_distance": 1.4362771035504796,
+        "absolute_cents": 403.6666666666667,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.5869026667776008,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 2.8113586418956023,
+        "hybrid_first_distance": 1.2200135186535341,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "single-04",
+      "baseline": {
+        "spectral_distance": 1.41698952420584,
+        "absolute_cents": 12,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.7355225255005818,
+        "absolute_cents": 0,
+        "evaluations": 31
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 1.668391980154464,
+        "hybrid_first_distance": 1.2788612225156828,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-04",
+      "baseline": {
+        "spectral_distance": 1.1332271723849903,
+        "absolute_cents": 212.33333333333334,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.9290967875225465,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 1.8460109508363087,
+        "hybrid_first_distance": 0.9720464490725479,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "single-05",
+      "baseline": {
+        "spectral_distance": 0.5157236275023286,
+        "absolute_cents": 11,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.45776291458182355,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 3.128450942823037,
+        "hybrid_first_distance": 0.6234798922743542,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-05",
+      "baseline": {
+        "spectral_distance": 0.7893578473931568,
+        "absolute_cents": 27,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.42147490514919683,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 1.3362900410356315,
+        "hybrid_first_distance": 0.5122207058731855,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "single-06",
+      "baseline": {
+        "spectral_distance": 0.7571772052047163,
+        "absolute_cents": 5,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.651526675681301,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 1.6762497170117185,
+        "hybrid_first_distance": 0.8267887388686828,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-06",
+      "baseline": {
+        "spectral_distance": 1.0652811339185873,
+        "absolute_cents": 628.6666666666666,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.6740887164488122,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 1.3995490011725504,
+        "hybrid_first_distance": 0.6902956255215833,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "single-07",
+      "baseline": {
+        "spectral_distance": 0.8137376812411663,
+        "absolute_cents": 33,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.5135247190508627,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 5.545389097052755,
+        "hybrid_first_distance": 1.7849554679035127,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-07",
+      "baseline": {
+        "spectral_distance": 1.1747336324820659,
+        "absolute_cents": 258.6666666666667,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 1.1747336324820659,
+        "absolute_cents": 258.6666666666667,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 1.801263346562492,
+        "hybrid_first_distance": 2.5380167720546583,
+        "identical_submitted_audio": true
+      }
+    },
+    {
+      "case": "single-08",
+      "baseline": {
+        "spectral_distance": 0.7434845056081129,
+        "absolute_cents": 20,
+        "evaluations": 31
+      },
+      "hybrid": {
+        "spectral_distance": 0.599862248253868,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 17.663282093842238,
+        "hybrid_first_distance": 1.2451005750648434,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-08",
+      "baseline": {
+        "spectral_distance": 3.317560146841082,
+        "absolute_cents": 1179,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 1.4558764362095964,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 4.522905200682201,
+        "hybrid_first_distance": 2.0784940758594317,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "single-09",
+      "baseline": {
+        "spectral_distance": 1.183435815972276,
+        "absolute_cents": 40,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.9590318747769739,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 1.6874796983570013,
+        "hybrid_first_distance": 1.304184589640793,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-09",
+      "baseline": {
+        "spectral_distance": 2.513436651509325,
+        "absolute_cents": 686.6666666666666,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 2.269293974156384,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 2.6370373179630016,
+        "hybrid_first_distance": 2.5430019935025343,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "single-10",
+      "baseline": {
+        "spectral_distance": 0.7661791809531455,
+        "absolute_cents": 33,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.5385077337709782,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 1.3364958290349982,
+        "hybrid_first_distance": 0.6810199305022103,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-10",
+      "baseline": {
+        "spectral_distance": 1.3130595239378546,
+        "absolute_cents": 9,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 1.3130595239378546,
+        "absolute_cents": 9,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 1.8451957156405767,
+        "hybrid_first_distance": 2.3942307443437056,
+        "identical_submitted_audio": true
+      }
+    },
+    {
+      "case": "single-11",
+      "baseline": {
+        "spectral_distance": 2.22809229270381,
+        "absolute_cents": 1174,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.6083010831570789,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 2.9661209543221063,
+        "hybrid_first_distance": 1.8151006467739828,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-11",
+      "baseline": {
+        "spectral_distance": 2.8638798047142004,
+        "absolute_cents": 168,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 1.9901345217090558,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 3.896655051632821,
+        "hybrid_first_distance": 2.784464582935476,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "single-12",
+      "baseline": {
+        "spectral_distance": 1.523687999095398,
+        "absolute_cents": 39,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.4678607548697015,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 2.1375172178871362,
+        "hybrid_first_distance": 1.304978437077823,
+        "identical_submitted_audio": false
+      }
+    },
+    {
+      "case": "chord-12",
+      "baseline": {
+        "spectral_distance": 1.7480335797039486,
+        "absolute_cents": 355,
+        "evaluations": 32
+      },
+      "hybrid": {
+        "spectral_distance": 0.9406539222753306,
+        "absolute_cents": 0,
+        "evaluations": 32
+      },
+      "post_hoc": {
+        "hybrid_first_pitch_exact": true,
+        "start_distance": 2.331343392422822,
+        "hybrid_first_distance": 0.9837134369223359,
+        "identical_submitted_audio": false
+      }
+    }
+  ]
+}

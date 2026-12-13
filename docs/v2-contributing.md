@@ -2,7 +2,7 @@
 
 Use Python 3.12 on Linux/WSL. Start from the v2 source checkout or unpacked
 source distribution. The published `v2.0.0` tag reproduces the experimental
-prerelease; this checkout prepares the 2.0.1 documentation and acceptance update.
+prerelease. This checkout prepares the [2.1 candidate](v2-candidate.md).
 See the [release notes](v2-release-notes.md) for current status and downloads,
 and the [sound-matching guide](v2-getting-started.md) for usage.
 

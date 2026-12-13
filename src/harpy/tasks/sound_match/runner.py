@@ -29,6 +29,7 @@ from harpy.tasks.sound_match.models import (
 )
 from harpy.tasks.sound_match.objective import score
 from harpy.tasks.sound_match.patch import PARAMETER_BOUNDS, WAVEFORMS, Patch
+from harpy.tasks.sound_match.performance import render_episode
 from harpy.tasks.sound_match.renderer import FRAME_COUNT, RENDERER_ID, render
 from harpy.tasks.sound_match.results import (
     CandidateEvidence,
@@ -46,19 +47,19 @@ class _WaveCache:
     def __init__(self, max_audio_bytes: int) -> None:
         self.max_audio_bytes = max_audio_bytes
         self.bytes = 0
-        self.items: OrderedDict[tuple[str, Patch], np.ndarray] = OrderedDict()
+        self.items: OrderedDict[tuple[str, Patch, int | None], np.ndarray] = OrderedDict()
         self.renders = 0
         self.hits = 0
 
-    def get(self, patch: Patch) -> np.ndarray:
-        key = (RENDERER_ID, patch)
+    def get(self, patch: Patch, seed: int | None = None) -> np.ndarray:
+        key = (RENDERER_ID, patch, seed)
         if key in self.items:
             self.hits += 1
             self.items.move_to_end(key)
             return self.items[key]
         # Failed DSP attempts still consume the candidate evaluation.
         self.renders += 1
-        raw = render(patch)
+        raw = render(patch) if seed is None else render_episode(patch, seed)
         if (
             not isinstance(raw, np.ndarray)
             or raw.dtype != np.float32
@@ -163,7 +164,7 @@ def _episode(
     ledger = []
     status, reason, error_type = "truncated", "decision_budget_exhausted", None
     try:
-        current_audio = cache.get(episode.initial_patch)
+        current_audio = cache.get(episode.initial_patch, episode.performance_seed)
     except Exception as exc:
         status, reason, error_type = "error", "initial_render_error", type(exc).__name__
     else:
@@ -202,6 +203,7 @@ def _episode(
                         decision_budget_remaining=episode.decision_budget - index + 1,
                         last_action_status=_freeze(last_status),
                         allowed_values=allowed,
+                        note_off_frame=48_000 if episode.performance_seed is None else None,
                     )
                     try:
                         action = actor.decide(observation)
@@ -238,7 +240,7 @@ def _episode(
                                 evaluations += 1
                                 row["evaluation"] = evaluations
                                 try:
-                                    proposed_audio = cache.get(proposal)
+                                    proposed_audio = cache.get(proposal, episode.performance_seed)
                                 except Exception as exc:
                                     status, reason, error_type = (
                                         "error",
@@ -332,7 +334,7 @@ def evaluate(
         setup_started = time.perf_counter()
         renders_before, hits_before = cache.renders, cache.hits
         try:
-            target = cache.get(episode.target_patch)
+            target = cache.get(episode.target_patch, episode.performance_seed)
         except Exception as exc:
             raise RuntimeError(
                 f"Target setup failed for {episode.episode_id}: {type(exc).__name__}"

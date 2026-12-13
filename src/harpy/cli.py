@@ -15,11 +15,17 @@ def _parser() -> argparse.ArgumentParser:
     )
     operations = parser.add_subparsers(dest="operation", required=True)
     train = operations.add_parser(
-        "train", help="Train an inverse sound model, pitch reference, or experimental PPO policy"
+        "train",
+        help="Train an iterative editor, inverse model, pitch reference, or PPO policy",
     )
-    train.add_argument("trainer", choices=("inverse", "pitch", "ppo"))
+    train.add_argument("trainer", choices=("inverse", "iterative", "pitch", "ppo"))
     train.add_argument("--profile", choices=("quick", "reference", "smoke", "checkpoint"))
+    train.add_argument("--workers", type=int, help="Number of iterative training workers")
+    train.add_argument("--warm-start", type=Path, help="Inverse artifact for iterative training")
     train.add_argument("--seed", type=int, default=0)
+    train.add_argument(
+        "--performance-seed", type=int, help="Randomize iterative training performances"
+    )
     train.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     train.add_argument("--output", type=Path, required=True, help="New artifact directory")
 
@@ -36,8 +42,8 @@ def _parser() -> argparse.ArgumentParser:
         metavar="NAME_OR_PATH",
         help="Repeat for comparisons: spectrum-peak, spectrum-peak-replan, waveform-fft, oracle, "
         "reward-search, random, reference, a saved artifact directory, or LABEL=PATH. "
-        "Sound matching: fixed, random-search, pattern-search, inverse=PATH, inverse-refine=PATH, "
-        "or LABEL=inverse:PATH",
+        "Sound matching: fixed, random-search, pattern-search, dsp, inverse, inverse-refine, "
+        "iterative, iterative-open-loop, hybrid-refine. Use iterative=PATH or LABEL=iterative:PATH",
     )
     evaluate.add_argument(
         "--suite",
@@ -61,7 +67,9 @@ def _parser() -> argparse.ArgumentParser:
     run.add_argument(
         "--task", choices=("sound-match-v1",), help="Omit for the released v1 pitch task"
     )
-    run.add_argument("--actor", metavar="NAME_OR_PATH")
+    run.add_argument(
+        "--actor", metavar="NAME_OR_PATH", help="See harpy evaluate --help for actor choices"
+    )
     run.add_argument("--suite", help="Sound-matching smoke suite (default: tone-smoke)")
     run.add_argument("--episode", help="Sound-matching episode ID (default: first in suite)")
     run.add_argument("--seed", type=int, help="Sound-matching search seed (default: 0)")
@@ -76,6 +84,11 @@ def _parser() -> argparse.ArgumentParser:
         "--output", type=Path, required=True, help="New pitch JSON trace or sound-matching bundle"
     )
     for operation in (evaluate, run):
+        operation.add_argument(
+            "--performance-seed",
+            type=int,
+            help="Sound matching only. Vary onset, hold and per-voice phase reproducibly.",
+        )
         operation.add_argument(
             "--bundle",
             action="store_true",
@@ -230,6 +243,13 @@ def _execute_sound_match(args: argparse.Namespace) -> int:
         }
     else:
         episodes = smoke_episodes(args.suite)
+    if args.performance_seed is not None:
+        if not 0 <= args.performance_seed < 2**63:
+            raise ValueError("--performance-seed must be a nonnegative 63-bit integer")
+        episodes = tuple(
+            replace(e, performance_seed=(args.performance_seed + i) % 2**63)
+            for i, e in enumerate(episodes)
+        )
     if args.operation == "run":
         episode = (
             episodes[0]
@@ -247,7 +267,11 @@ def _execute_sound_match(args: argparse.Namespace) -> int:
         args.trace = True
         requests = args.actors or ["pattern-search"]
     actors, descriptors, locators = actor_requests(
-        requests, task=args.task, device=args.device, seed=args.seed
+        requests,
+        task=args.task,
+        device=args.device,
+        seed=args.seed,
+        variable=args.performance_seed is not None,
     )
     evaluate_bundle(
         episodes,
@@ -280,6 +304,32 @@ def _execute(args: argparse.Namespace) -> int:
     if args.output.exists() and not getattr(args, "resume", False):
         raise FileExistsError(f"Output already exists; choose a new path: {args.output}")
     if args.operation == "train":
+        if args.trainer == "iterative":
+            from harpy.tasks.sound_match.editor import train_iterative
+
+            if args.workers is not None and args.workers < 1:
+                raise ValueError("--workers must be positive")
+            if args.profile not in (None, "quick", "reference") or args.device != "cpu":
+                raise ValueError("Iterative training uses quick or reference on CPU")
+            train_iterative(
+                args.output,
+                profile=args.profile or "quick",
+                seed=args.seed,
+                device=args.device,
+                workers=args.workers or 1,
+                warm_start=args.warm_start,
+                performance_seed=args.performance_seed,
+            )
+            print(f"Saved iterative artifact: {args.output}", file=sys.stderr)
+            return 0
+        if (
+            args.workers is not None
+            or args.warm_start is not None
+            or args.performance_seed is not None
+        ):
+            raise ValueError(
+                "--workers, --warm-start and --performance-seed apply only to iterative training"
+            )
         if args.trainer == "inverse":
             from harpy.tasks.sound_match.inverse import train_inverse
 
@@ -306,6 +356,8 @@ def _execute(args: argparse.Namespace) -> int:
     args.device = args.device or "cpu"
     if args.task == "sound-match-v1":
         return _execute_sound_match(args)
+    if args.performance_seed is not None:
+        raise ValueError("--performance-seed requires --task sound-match-v1")
     if args.seed is not None:
         raise ValueError("--seed applies to sound-match-v1; use --nuisance-seed for a pitch run")
     if args.operation == "run" and (args.suite is not None or args.episode is not None):

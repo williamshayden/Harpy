@@ -2,39 +2,53 @@
 
 **harmonic research in python**
 
-harPY is a headless Python toolkit for controlled audio experiments. Version 2
-adds sound matching: an actor hears a short synthesized target, proposes editable
-patches, auditions each candidate, and submits a sound within a fixed budget.
-It also preserves the released v1 pitch-control benchmark and its saved evidence.
+Can a neural network improve a synth patch by listening to its last edit?
+harPY gives each method the same target, starting patch and audition budget.
+Listen to the result, inspect the edits and replay each decision on a
+two-second note or chord.
 
-The synthesizer renders two-second mono clips with one or three notes, four
-waveforms, shared brightness, an ADSR envelope, and gain. Tasks cover complete
-reconstruction and changes restricted to pitch, envelope, or brightness.
-Classical search and a trained inverse estimator use the same public observations
-and candidate-evaluation rules.
+**2.1.0rc1 is a research candidate.** This checkout includes a trained
+[iterative editor](docs/v2-iterative.md), its control without audio feedback,
+a signal-processing matcher and a hybrid. Use the [experiment guide](docs/v2-candidate.md)
+to vary note timing and oscillator phase, run the comparison and inspect
+its limitations. The [qualification protocol](research/sound_matching/v21/PROTOCOL.md)
+requires fresh targets and a blinded listening review before promotion.
 
-**[Version 2.0.0 is published as an experimental prerelease](https://github.com/williamshayden/Harpy/releases/tag/v2.0.0).**
-This checkout prepares the 2.0.1 documentation and acceptance update. Stable
-promotion is deferred until matching quality improves; the LLM/HarnessBridge
-pilot is the next development priority; see the [prototype guide](docs/v2-llm-pilot.md).
-See the
-[v2 release notes](docs/v2-release-notes.md) for downloads and qualification, and
-the [listening review](docs/v2-listening-review.md) for the remaining acceptance
-decision. The [original acceptance record](docs/v2-acceptance.md) preserves the
-frozen study evidence. The public v1 release uses tag `v1`; the older `v1.0.0`
-tag preserves a historical development checkpoint.
+## Listen to the published baseline
+
+**[Download the listening demo (WAV, 41 seconds)](https://github.com/williamshayden/Harpy/releases/download/v2.0.0/all-cohorts-review.wav).**
+Each pair plays the target first, then the model's result after search.
+Two pitch-only edits show how much the outcome can vary.
+
+- **0:21** — The two clips are identical.
+- **0:26.25** — The result is about seven semitones flat.
+
+The [study results](docs/v2-results.md) show that the model alone trailed
+random and pattern search. Starting pattern search from the model's patch gave
+the lowest average spectral distance on both test sets. The
+[listening review](docs/v2-listening-review.md)
+shows how that score can improve even as a note drifts further out of tune.
+
+**[v2.0.0 is an experimental prerelease](https://github.com/williamshayden/Harpy/releases/tag/v2.0.0).**
+Stable release is deferred until matching improves and a new listening review
+confirms it. See the [release notes](docs/v2-release-notes.md) for the published
+downloads and the scope of the 2.1 candidate.
+The [December audit](docs/v2-december-audit.md) tests pitch and dynamics
+changes in separate research actors. The public wheel still uses the original matcher.
 
 ## Install and run
 
-Use Python 3.12 on Linux/WSL, the qualified platform. Download a wheel from the
-[published v2 release](https://github.com/williamshayden/Harpy/releases/tag/v2.0.0),
-or install this source checkout:
+Use Python 3.12 on Linux or WSL. Install the candidate from this checkout.
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install .           # Synthesis, classical actors, readers, replay
-python -m pip install '.[learn]'  # Optional inverse sound model, using Torch
+python -m pip install '.[learn]'  # Pretrained neural actors and training with Torch
+harpy evaluate --task sound-match-v1 --suite chord-smoke --performance-seed 571 \
+  --actor inverse --actor iterative --actor iterative-open-loop \
+  --actor dsp --actor hybrid-refine --output runs/compare
+harpy summarize runs/compare --verify-replay
 ```
 
 The distribution is `harpy-audio`; the CLI and imports are `harpy`. Base
@@ -51,8 +65,9 @@ harpy evaluate --task sound-match-v1 --suite chord-smoke \
   --actor fixed --actor random-search --seed 0 --output runs/chord-comparison
 ```
 
-Each bundle retains decision traces, objective components, target/submitted WAVs,
-and editable submitted patches. The [sound-matching guide](docs/v2-getting-started.md)
+The mono synthesizer offers four waveforms, shared brightness, an ADSR envelope,
+and gain. Each bundle retains decision traces, objective components, target and
+submitted WAVs, and editable patches. The [sound-matching guide](docs/v2-getting-started.md)
 shows how to find and audition the files, use shaping masks, compare actors, and
 write a custom Python actor.
 
@@ -84,15 +99,12 @@ Read reconstruction and shaping cells separately, along with errors, truncations
 invalid actions, model calls, and render costs. Model quality claims apply only
 to the recorded artifacts and declared criteria.
 
-The frozen study completed all 6,336 actor-episodes with zero errors, truncations,
-or invalid actions. All three inverse seeds passed the declared validation
-criterion. Inverse plus refinement has lower equal-eight-cell mean distance than
-the declared search baselines on both final tests; individual targets and some
-cells still favor other actors. See [all-seed results](docs/v2-results.md).
-Listening feedback on 2026-11-10 reported no obvious audio errors, but significant
-matching misses across the reviewed examples. The cause of those misses and the
-release decision remain under review in the [listening record](docs/v2-listening-review.md).
-The completed audition does not establish perceptual acceptance.
+The [frozen study](docs/v2-acceptance.md) tested 11 configurations on 576 targets
+across validation and two test sets. All 6,336 runs finished without errors,
+truncations, or invalid actions. All three inverse model seeds passed the
+declared validation criterion. The study weights the eight task groups equally,
+so restricted edits account for 75% of the average and full reconstruction
+for 25%. See the [results by task and seed](docs/v2-results.md).
 
 ## Interrupt, resume, and read
 
@@ -143,7 +155,8 @@ conditions. See [v1 qualification](docs/verification/2026-09-08-v1-respec-qualif
 and [FFT evidence](docs/v1-waveform-fft.md).
 
 The [public v1 release](https://github.com/williamshayden/Harpy/releases/tag/v1)
-includes its wheel, source, and portable representation study. The
+includes its wheel, source, and portable representation study. The older
+`v1.0.0` tag preserves a development checkpoint. The
 [published complete v2 study archive](https://github.com/williamshayden/Harpy/releases/download/v2.0.0/v2-complete-study-20260922.tar.gz)
 also retains the portable all-seed v1 evidence. Consumed confirmation and final-test memberships support
 reproducing the recorded studies; future model selection needs new test data.
@@ -159,6 +172,8 @@ reproducing the recorded studies; future model selection needs new test data.
   and [delivery plan](docs/v2-plan.md).
 - [V1 guide](docs/v1-getting-started.md), [acceptance](docs/v1-acceptance.md),
   and [contributing](docs/v1-contributing.md).
+- The separate [LLM/HarnessBridge pilot](docs/v2-llm-pilot.md) sends text
+  summaries of audio features. The published study contains no LLM results.
 
 Custom actors use a cooperative Python interface with fresh per-episode state
 and declared artifacts. They are not sandboxed. Load PPO archives only from

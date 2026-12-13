@@ -8,3 +8,8 @@
 # Python's CSV writer uses CRLF. Keep it, while checking other whitespace errors.
 /docs/verification/v1-respec/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /research/spectrum_preservation/results/*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+/src/harpy/tasks/sound_match/reference/** -text
+/src/harpy/tasks/sound_match/editor/reference/** -text
+/research/sound_matching/v21/*.json -text
+/research/sound_matching/v21_development/*.json -text

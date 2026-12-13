@@ -33,10 +33,14 @@ ENVELOPE_CONVENTION = "half-open-linear-ramps-start-at-endpoint-v1"
 HARMONIC_METHOD = "float64-sine-recurrence-ascending-v1"
 
 
-def _voice(cents: int, waveform: str, frame_count: int) -> np.ndarray:
+def _voice(
+    cents: int, waveform: str, frame_count: int, *, phase_radians: float = 0.0
+) -> np.ndarray:
     frequency = 440.0 * 2.0 ** ((cents - 6900) / 1200.0)
     phase_increment = math.tau * frequency / SAMPLE_RATE_HZ
     phase = np.arange(frame_count, dtype=np.float64) * phase_increment
+    if phase_radians:
+        phase += phase_radians
     if waveform == "sine":
         return np.sin(phase)
     maximum = math.ceil((SAMPLE_RATE_HZ / 2) / frequency) - 1
@@ -78,7 +82,9 @@ def _filter_in_place(samples: np.ndarray, brightness_hz: int) -> None:
         samples[index] = second
 
 
-def _envelope(patch: Patch, frame_count: int) -> np.ndarray:
+def _envelope(
+    patch: Patch, frame_count: int, *, note_off_frame: int = NOTE_OFF_FRAME
+) -> np.ndarray:
     attack = patch.attack_ms * (SAMPLE_RATE_HZ // 1000)
     decay = patch.decay_ms * (SAMPLE_RATE_HZ // 1000)
     release = patch.release_ms * (SAMPLE_RATE_HZ // 1000)
@@ -88,7 +94,7 @@ def _envelope(patch: Patch, frame_count: int) -> np.ndarray:
     result[attack : attack + decay] = 1.0 + (sustain - 1.0) * (
         np.arange(decay, dtype=np.float64) / decay
     )
-    result[NOTE_OFF_FRAME:] = sustain * (1.0 - np.arange(release, dtype=np.float64) / release)
+    result[note_off_frame:] = sustain * (1.0 - np.arange(release, dtype=np.float64) / release)
     return result
 
 

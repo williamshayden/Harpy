@@ -1,0 +1,512 @@
+{
+  "objective": "harpy-multires-spectral-v1",
+  "fft_sizes": [
+    512,
+    2048,
+    8192
+  ],
+  "cases_sha256": "0630aa5385d9863db768a4e9b2f82f09627a0c57db9d555d46fea387f84b2d4d",
+  "probe_sha256": "716257648195423428db1e4c7940e56bf0214956b7ccc2658e1aa2f911950fff",
+  "rows": {
+    "chord-01": {
+      "waveform": "sine",
+      "brightness_hz": 2827,
+      "direction": 1,
+      "shared_note_cents": 5955,
+      "at_100": 0.8328314527320871,
+      "at_700": 1.1146753710868251,
+      "fifth_minus_semitone": {
+        "distance": 0.281843918354738,
+        "level_error_db": -0.046347744209733754,
+        "convergence": [
+          0.16582953897035302,
+          0.6665448973544812,
+          -0.09353330987277753
+        ],
+        "mean_convergence": 0.2462803754840189,
+        "log_distance": [
+          0.026019218511795908,
+          0.05042655475872376,
+          0.03024485534163781
+        ],
+        "mean_log_distance": 0.03556354287071916
+      },
+      "equal_rms_delta": 0.2852215227848923,
+      "sine_delta": 0.281843918354738,
+      "break_shared_note_minus_100": 0.33466410639930266,
+      "move_other_outer_note_minus_100": 0.2765475298807184,
+      "mean_log_delta_above_1khz": 0.0031775804192573282,
+      "energy_transport_100": 99.90717849086414,
+      "energy_transport_700": 698.9783768524244,
+      "quiet_minus_original_at_100": {
+        "distance": -0.01896563447610755,
+        "level_error_db": -6.000000003578365,
+        "convergence": [
+          0.011490284037835918,
+          0.14243416450428298,
+          -0.22992224787771942
+        ],
+        "mean_convergence": -0.02533259977853351,
+        "log_distance": [
+          0.019753644248195618,
+          -0.003444463330486539,
+          0.0027917149895685008
+        ],
+        "mean_log_distance": 0.00636696530242586
+      }
+    },
+    "chord-02": {
+      "waveform": "sine",
+      "brightness_hz": 206,
+      "direction": -1,
+      "shared_note_cents": 6112,
+      "at_100": 0.8966058076251716,
+      "at_700": 1.553982923675728,
+      "fifth_minus_semitone": {
+        "distance": 0.6573771160505565,
+        "level_error_db": 3.585408367722014,
+        "convergence": [
+          0.685056738101671,
+          1.0094622422187847,
+          0.18987305737487126
+        ],
+        "mean_convergence": 0.6281306792317757,
+        "log_distance": [
+          0.02432285920395795,
+          0.04003055462961678,
+          0.023385896622767757
+        ],
+        "mean_log_distance": 0.02924643681878083
+      },
+      "equal_rms_delta": 0.26064911262875,
+      "sine_delta": 0.6573771160505565,
+      "break_shared_note_minus_100": 0.7311212883210289,
+      "move_other_outer_note_minus_100": 0.6141188482280512,
+      "mean_log_delta_above_1khz": -0.0010375018475933615,
+      "energy_transport_100": 99.58881891200843,
+      "energy_transport_700": 672.0062248491598,
+      "quiet_minus_original_at_100": {
+        "distance": -0.08007413385972695,
+        "level_error_db": -5.999999998688752,
+        "convergence": [
+          0.042504990866923276,
+          0.02249623100382836,
+          -0.32178283585025125
+        ],
+        "mean_convergence": -0.08559387132649987,
+        "log_distance": [
+          0.015848388183642897,
+          -0.0009271105643104578,
+          0.00163793478098671
+        ],
+        "mean_log_distance": 0.00551973746677305
+      }
+    },
+    "chord-03": {
+      "waveform": "sine",
+      "brightness_hz": 808,
+      "direction": 1,
+      "shared_note_cents": 6083,
+      "at_100": 0.8164168729085793,
+      "at_700": 1.0614128196848784,
+      "fifth_minus_semitone": {
+        "distance": 0.2449959467762991,
+        "level_error_db": -0.6428861006597275,
+        "convergence": [
+          0.23456815102743422,
+          0.4984865790951042,
+          -0.12653686564224542
+        ],
+        "mean_convergence": 0.202172621493431,
+        "log_distance": [
+          0.05434881492626203,
+          0.04490710990450285,
+          0.029214051017839446
+        ],
+        "mean_log_distance": 0.042823325282868106
+      },
+      "equal_rms_delta": 0.28199541753660506,
+      "sine_delta": 0.2449959467762991,
+      "break_shared_note_minus_100": 0.31848253111044167,
+      "move_other_outer_note_minus_100": 0.23659825117817246,
+      "mean_log_delta_above_1khz": 0.0051330565118004115,
+      "energy_transport_100": 99.99300170040624,
+      "energy_transport_700": 685.2184534864675
+    },
+    "chord-04": {
+      "waveform": "triangle",
+      "brightness_hz": 484,
+      "direction": 1,
+      "shared_note_cents": 6071,
+      "at_100": 1.0035426060043993,
+      "at_700": 1.2068628189034873,
+      "fifth_minus_semitone": {
+        "distance": 0.20332021289908808,
+        "level_error_db": -1.5178752531814954,
+        "convergence": [
+          0.20067404344161444,
+          0.6694886763962782,
+          -0.23768156974748944
+        ],
+        "mean_convergence": 0.21082705003013438,
+        "log_distance": [
+          0.058134683700573786,
+          -0.050765122077185254,
+          -0.02989007301652774
+        ],
+        "mean_log_distance": -0.007506837131046403
+      },
+      "equal_rms_delta": 0.28820413209510987,
+      "sine_delta": 0.25940235310970305,
+      "break_shared_note_minus_100": 0.32559160506895624,
+      "move_other_outer_note_minus_100": 0.19623914696580158,
+      "mean_log_delta_above_1khz": -0.030902407681087925,
+      "energy_transport_100": 99.50352888948335,
+      "energy_transport_700": 671.5098275226709,
+      "quiet_minus_original_at_100": {
+        "distance": 0.012609351389134993,
+        "level_error_db": -6.000000003283348,
+        "convergence": [
+          0.07491291555286483,
+          0.21926420352777837,
+          -0.2433687641767368
+        ],
+        "mean_convergence": 0.016936118301302133,
+        "log_distance": [
+          0.023512072093776454,
+          -0.019550712544804894,
+          -0.01694166028547303
+        ],
+        "mean_log_distance": -0.004326766912167157
+      }
+    },
+    "chord-05": {
+      "waveform": "triangle",
+      "brightness_hz": 403,
+      "direction": 1,
+      "shared_note_cents": 6291,
+      "at_100": 0.8847745640560465,
+      "at_700": 1.0613283556414277,
+      "fifth_minus_semitone": {
+        "distance": 0.1765537915853812,
+        "level_error_db": -2.1987513659497226,
+        "convergence": [
+          0.20289570178282834,
+          0.5716141876763201,
+          -0.27459023131578664
+        ],
+        "mean_convergence": 0.16663988604778726,
+        "log_distance": [
+          0.03272558914505168,
+          -0.0018418190557265013,
+          -0.0011420534765433504
+        ],
+        "mean_log_distance": 0.009913905537593942
+      },
+      "equal_rms_delta": 0.27935435544610876,
+      "sine_delta": 0.19230281630396517,
+      "break_shared_note_minus_100": 0.2659681737208621,
+      "move_other_outer_note_minus_100": 0.17950331178199175,
+      "mean_log_delta_above_1khz": -0.008683015650410563,
+      "energy_transport_100": 99.66275844434776,
+      "energy_transport_700": 667.8213318715616,
+      "quiet_minus_original_at_100": {
+        "distance": -0.005239304137619638,
+        "level_error_db": -5.999999999736985,
+        "convergence": [
+          0.07569038241432058,
+          0.15976046910070701,
+          -0.24644160597146958
+        ],
+        "mean_convergence": -0.0036635848188139955,
+        "log_distance": [
+          0.007086784075751071,
+          -0.006332363524904461,
+          -0.005481578507263676
+        ],
+        "mean_log_distance": -0.0015757193188056888
+      }
+    },
+    "chord-06": {
+      "waveform": "triangle",
+      "brightness_hz": 417,
+      "direction": 1,
+      "shared_note_cents": 6010,
+      "at_100": 0.8746941560167846,
+      "at_700": 1.1127500266312869,
+      "fifth_minus_semitone": {
+        "distance": 0.23805587061450229,
+        "level_error_db": -1.7071426603444984,
+        "convergence": [
+          0.22198905367025878,
+          0.5395986040009582,
+          -0.07977161654417175
+        ],
+        "mean_convergence": 0.22727201370901506,
+        "log_distance": [
+          0.03501744803669862,
+          0.004171986985252896,
+          -0.006837864305489272
+        ],
+        "mean_log_distance": 0.010783856905487416
+      },
+      "equal_rms_delta": 0.3262751046130119,
+      "sine_delta": 0.26311636763954394,
+      "break_shared_note_minus_100": 0.3171737014123338,
+      "move_other_outer_note_minus_100": 0.23638406046697236,
+      "mean_log_delta_above_1khz": -0.008279385785115109,
+      "energy_transport_100": 99.73269493407439,
+      "energy_transport_700": 672.2196701625894,
+      "quiet_minus_original_at_100": {
+        "distance": 0.012661417250784845,
+        "level_error_db": -5.999999999751653,
+        "convergence": [
+          0.08868007932285127,
+          0.13791238110087128,
+          -0.1809302088364627
+        ],
+        "mean_convergence": 0.015220750529086613,
+        "log_distance": [
+          0.012458853672312142,
+          -0.01117533902269871,
+          -0.00896151448451861
+        ],
+        "mean_log_distance": -0.002559333278301726
+      }
+    },
+    "chord-07": {
+      "waveform": "saw",
+      "brightness_hz": 749,
+      "direction": -1,
+      "shared_note_cents": 5797,
+      "at_100": 1.1024412288229708,
+      "at_700": 1.1835332486201746,
+      "fifth_minus_semitone": {
+        "distance": 0.08109201979720382,
+        "level_error_db": 0.715876205887378,
+        "convergence": [
+          0.16194031920705165,
+          0.4127967008509509,
+          -0.1755902598546626
+        ],
+        "mean_convergence": 0.13304892006778,
+        "log_distance": [
+          0.0003811896863811226,
+          -0.08909483175783517,
+          -0.0671570587402738
+        ],
+        "mean_log_distance": -0.05195690027057595
+      },
+      "equal_rms_delta": 0.03561220643237539,
+      "sine_delta": 0.2746815318407365,
+      "break_shared_note_minus_100": 0.20248627522880236,
+      "move_other_outer_note_minus_100": 0.08521971983227505,
+      "mean_log_delta_above_1khz": -0.053052633269303685,
+      "energy_transport_100": 101.45818362039697,
+      "energy_transport_700": 609.0243581752868
+    },
+    "chord-08": {
+      "waveform": "saw",
+      "brightness_hz": 3249,
+      "direction": -1,
+      "shared_note_cents": 6487,
+      "at_100": 1.8745400430643857,
+      "at_700": 1.6651825925450812,
+      "fifth_minus_semitone": {
+        "distance": -0.20935745051930454,
+        "level_error_db": 0.1293531671310877,
+        "convergence": [
+          0.20669533344648838,
+          0.07741525012448391,
+          -0.2960113550010033
+        ],
+        "mean_convergence": -0.0039669238100103294,
+        "log_distance": [
+          -0.0388132072260039,
+          -0.34686396459034996,
+          -0.23049440831152923
+        ],
+        "mean_log_distance": -0.20539052670929436
+      },
+      "equal_rms_delta": -0.2169035883927195,
+      "sine_delta": 0.21417306450994678,
+      "break_shared_note_minus_100": 0.09725678532044046,
+      "move_other_outer_note_minus_100": -0.21822656925777495,
+      "mean_log_delta_above_1khz": -0.21086858087656188,
+      "energy_transport_100": 99.97128726192463,
+      "energy_transport_700": 632.4785187682141,
+      "quiet_minus_original_at_100": {
+        "distance": -0.08729327200566406,
+        "level_error_db": -5.999999998750738,
+        "convergence": [
+          0.09450468101341158,
+          -0.10396918915344189,
+          -0.28994116364893396
+        ],
+        "mean_convergence": -0.09980189059632143,
+        "log_distance": [
+          0.14743368941308965,
+          -0.03932486058646312,
+          -0.07058297305465477
+        ],
+        "mean_log_distance": 0.012508618590657253
+      }
+    },
+    "chord-09": {
+      "waveform": "saw",
+      "brightness_hz": 4659,
+      "direction": -1,
+      "shared_note_cents": 6221,
+      "at_100": 1.835507765973136,
+      "at_700": 1.4430061708720097,
+      "fifth_minus_semitone": {
+        "distance": -0.39250159510112637,
+        "level_error_db": 0.06691377661937281,
+        "convergence": [
+          0.14956898688484666,
+          0.04347496947611851,
+          -0.4310524909176727
+        ],
+        "mean_convergence": -0.07933617818556919,
+        "log_distance": [
+          -0.036694750739540594,
+          -0.5068002728089072,
+          -0.39600122719822345
+        ],
+        "mean_log_distance": -0.31316541691555705
+      },
+      "equal_rms_delta": -0.3956403135923261,
+      "sine_delta": 0.1953680914195164,
+      "break_shared_note_minus_100": -0.09566780108194095,
+      "move_other_outer_note_minus_100": -0.3846155960149451,
+      "mean_log_delta_above_1khz": -0.3112879246096423,
+      "energy_transport_100": 98.00704222382205,
+      "energy_transport_700": 636.7860243355559
+    },
+    "chord-10": {
+      "waveform": "square",
+      "brightness_hz": 852,
+      "direction": 1,
+      "shared_note_cents": 5856,
+      "at_100": 1.3309274986516246,
+      "at_700": 1.4967710124730342,
+      "fifth_minus_semitone": {
+        "distance": 0.1658435138214096,
+        "level_error_db": -0.6020233734264613,
+        "convergence": [
+          0.22101135134665317,
+          0.5900929823500611,
+          -0.14412940011504216
+        ],
+        "mean_convergence": 0.22232497786055738,
+        "log_distance": [
+          0.06320572525670659,
+          -0.1212715505754568,
+          -0.11137856679869279
+        ],
+        "mean_log_distance": -0.056481464039147666
+      },
+      "equal_rms_delta": 0.2076063718905825,
+      "sine_delta": 0.2911161897593889,
+      "break_shared_note_minus_100": 0.35277523937275834,
+      "move_other_outer_note_minus_100": 0.14588280763352346,
+      "mean_log_delta_above_1khz": -0.08834307411778525,
+      "energy_transport_100": 103.43207369452513,
+      "energy_transport_700": 661.5762951606744
+    },
+    "chord-11": {
+      "waveform": "square",
+      "brightness_hz": 10649,
+      "direction": 1,
+      "shared_note_cents": 5984,
+      "at_100": 2.529497818197763,
+      "at_700": 2.4935398304616987,
+      "fifth_minus_semitone": {
+        "distance": -0.03595798773606429,
+        "level_error_db": -0.03177438428203061,
+        "convergence": [
+          0.23278034083739751,
+          0.5016782266512897,
+          -0.15162473755618522
+        ],
+        "mean_convergence": 0.194277943310834,
+        "log_distance": [
+          0.14563967427955804,
+          -0.2690339533889359,
+          -0.567313514031317
+        ],
+        "mean_log_distance": -0.2302359310468983
+      },
+      "equal_rms_delta": -0.03404374478550265,
+      "sine_delta": 0.3382728092343349,
+      "break_shared_note_minus_100": 0.43601527874917556,
+      "move_other_outer_note_minus_100": -0.029828778825746305,
+      "mean_log_delta_above_1khz": -0.2667660079051533,
+      "energy_transport_100": 99.73219577300742,
+      "energy_transport_700": 673.0797032723382,
+      "quiet_minus_original_at_100": {
+        "distance": -0.006311836697131756,
+        "level_error_db": -5.9999999990045065,
+        "convergence": [
+          0.07260517558015567,
+          0.04494677393652369,
+          -0.2536353803232194
+        ],
+        "mean_convergence": -0.04536114360218002,
+        "log_distance": [
+          0.15557616107741257,
+          0.0481771456478568,
+          -0.08660538601012435
+        ],
+        "mean_log_distance": 0.03904930690504834
+      }
+    },
+    "chord-12": {
+      "waveform": "square",
+      "brightness_hz": 1331,
+      "direction": -1,
+      "shared_note_cents": 5873,
+      "at_100": 1.7045306390254555,
+      "at_700": 1.7848213497765466,
+      "fifth_minus_semitone": {
+        "distance": 0.08029071075109107,
+        "level_error_db": 0.25932217442888206,
+        "convergence": [
+          0.3101068718080776,
+          0.4644145340228295,
+          -0.17666473541238426
+        ],
+        "mean_convergence": 0.1992855568061743,
+        "log_distance": [
+          -0.0733732270894879,
+          -0.19988092428968884,
+          -0.08373038678607314
+        ],
+        "mean_log_distance": -0.1189948460550833
+      },
+      "equal_rms_delta": 0.0620559923227364,
+      "sine_delta": 0.2516068721159298,
+      "break_shared_note_minus_100": 0.3440992798497755,
+      "move_other_outer_note_minus_100": 0.06463694289578403,
+      "mean_log_delta_above_1khz": -0.14806634382116265,
+      "energy_transport_100": 104.39103305466521,
+      "energy_transport_700": 653.4137881326546,
+      "quiet_minus_original_at_100": {
+        "distance": -0.05746817257663128,
+        "level_error_db": -5.999999999431447,
+        "convergence": [
+          0.09905351841811527,
+          0.03236795165243944,
+          -0.2735241358971259
+        ],
+        "mean_convergence": -0.04736755527552372,
+        "log_distance": [
+          0.11603466160473985,
+          -0.08541777879611478,
+          -0.060918734711948086
+        ],
+        "mean_log_distance": -0.010100617301107673
+      }
+    }
+  }
+}

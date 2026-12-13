@@ -5,13 +5,18 @@ prerelease**. Its [GitHub release](https://github.com/williamshayden/Harpy/relea
 provides the packages and complete study evidence. The original artifacts retain
 their dated preparation status; the release page records their publication.
 
-This checkout prepares **2.0.1**, a documentation and acceptance update for the
-same sound-matching implementation. Listening has been performed; the listener's
-matching-quality concerns and the stable-release decision remain under review.
-See the [listening review](v2-listening-review.md). The 2.0.0 tag, package bytes,
-and frozen scientific evidence are preserved.
+**Stable release is deferred** until matching improves and a new listening
+review confirms it. The [November review](v2-listening-review.md) documented
+substantial pitch errors even when the spectral score improved.
 
-## What changes
+This checkout prepares **2.1.0rc1**. The [candidate guide](v2-candidate.md)
+covers variable performance, the trained iterative editor, its feedback
+control and the DSP and hybrid matchers. The 2.0.0 artifacts and frozen study
+remain unchanged. The separate [LLM/HarnessBridge pilot](v2-llm-pilot.md) uses
+text summaries of audio features. It runs from the source checkout and has
+no results in the published study.
+
+## What shipped in 2.0.0
 
 V2 adds `sound-match-v1`: recreate a two-second synthesized sound with one or
 three notes, or change only its declared pitch, envelope, or brightness controls.
@@ -113,7 +118,7 @@ run, resume, strict replay, and custom actors. The
 [hosted base CI run](https://github.com/williamshayden/Harpy/actions/runs/40428101600)
 also passed on the release commit. Its optional training job was skipped; local
 optional coverage is recorded separately. These checks qualify the published
-2.0.0 artifacts. A changed 2.0.1 package needs its own checks and checksum binding.
+2.0.0 artifacts. The 2.1 package needs its own checks and checksum binding.
 
 ## Scope and known limitations
 

@@ -1,0 +1,178 @@
+{
+  "plan": {
+    "candidate_limits": [
+      32,
+      128
+    ],
+    "cases_sha256": "0630aa5385d9863db768a4e9b2f82f09627a0c57db9d555d46fea387f84b2d4d",
+    "decisions_per_allowed_candidate": 2,
+    "driver_sha256": "d724b6b14fe9a77f8c652ee2d691589a5247b3abefbf219579e9b94b81c1b8f3",
+    "inverse_manifest_sha256": "7726c28080cee83b5752a689726241a09b2ff48f86217f6b0e5839b03dab279c",
+    "numpy": "2.5.1",
+    "prior_entries": 2688,
+    "sampling": "12 single notes and 12 root-position triads. Each waveform has 3 singles and one major, minor and suspended triad. Independent random starting patches with the same voice count. Uniform legal integer controls and roots, log-uniform brightness, canonical inactive decay. Starts and targets disjoint by structural and rendered audio hashes from each other and all five frozen manifests.",
+    "scope": "Exploratory full reconstruction, all controls editable, seed-0 inverse-refine",
+    "seed": 2026121202,
+    "torch": "2.13.0+cu130",
+    "workers": 6
+  },
+  "source_sha256": "f0b57602c01304caf104a90554186873fc5ba591acc61aa3d181108806f3461f",
+  "source_version": "2.0.1",
+  "python": "3.12.3",
+  "interpretation": "All 48 runs submitted with one model call and zero invalid decisions. Compare 128 against 32 using unrounded submitted spectral distance and, separately, mean absolute pitch error per sorted note in each target. Lower is better for each. Neither is a listening test. Evaluation lists follow case number. Seconds per episode exclude setup and file export.",
+  "wall_seconds_including_export": 114.839,
+  "single": {
+    "pairs": 12,
+    "distance": {
+      "32": {
+        "mean": 0.991973,
+        "median": 0.761678
+      },
+      "128": {
+        "mean": 0.838457,
+        "median": 0.624684
+      },
+      "improved": 12,
+      "tied": 0,
+      "worse": 0
+    },
+    "pitch_cents": {
+      "32": {
+        "mean": 120.083333,
+        "median": 26.5
+      },
+      "128": {
+        "mean": 116.25,
+        "median": 20.5
+      },
+      "improved": 2,
+      "tied": 10,
+      "worse": 0
+    },
+    "evaluations": {
+      "32": {
+        "mean": 31.833333,
+        "median": 32.0
+      },
+      "128": {
+        "mean": 127.75,
+        "median": 128.0
+      },
+      "actual_32": [
+        32,
+        32,
+        31,
+        32,
+        32,
+        32,
+        32,
+        31,
+        32,
+        32,
+        32,
+        32
+      ],
+      "actual_128": [
+        128,
+        128,
+        128,
+        127,
+        128,
+        127,
+        128,
+        128,
+        127,
+        128,
+        128,
+        128
+      ]
+    },
+    "seconds": {
+      "32": {
+        "mean": 3.07176,
+        "median": 2.978913
+      },
+      "128": {
+        "mean": 14.323781,
+        "median": 13.484572
+      }
+    }
+  },
+  "chord": {
+    "pairs": 12,
+    "distance": {
+      "32": {
+        "mean": 1.793033,
+        "median": 1.374668
+      },
+      "128": {
+        "mean": 1.396015,
+        "median": 1.068239
+      },
+      "improved": 12,
+      "tied": 0,
+      "worse": 0
+    },
+    "pitch_cents": {
+      "32": {
+        "mean": 422.416667,
+        "median": 379.333333
+      },
+      "128": {
+        "mean": 365.472222,
+        "median": 281.166667
+      },
+      "improved": 3,
+      "tied": 8,
+      "worse": 1
+    },
+    "evaluations": {
+      "32": {
+        "mean": 32,
+        "median": 32.0
+      },
+      "128": {
+        "mean": 127.916667,
+        "median": 128.0
+      },
+      "actual_32": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "actual_128": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        127,
+        128,
+        128
+      ]
+    },
+    "seconds": {
+      "32": {
+        "mean": 4.899364,
+        "median": 4.437553
+      },
+      "128": {
+        "mean": 20.630933,
+        "median": 20.761233
+      }
+    }
+  }
+}

@@ -1,10 +1,14 @@
 # V2 acceptance and evidence
 
-> Current status, 2026-11-10: v2.0.0 is published and hosted base CI passed.
-> Listening has now been performed; matching-quality concerns and the stable
-> release decision remain under review. See the [current listening review](v2-listening-review.md)
-> and [release notes](v2-release-notes.md). The original record below preserves
-> its dated qualification evidence and review status.
+> **v2.0.0 is a published experimental prerelease.** Hosted base CI passed.
+> The [November listening review](v2-listening-review.md) found significant
+> matching errors. Stable release is deferred until matching improves and a
+> new listening review confirms it. See the [release notes](v2-release-notes.md)
+> for current package status. The original September record below preserves
+> the evidence and review status at that time.
+
+The [2.1 candidate](v2-candidate.md) has a [separate protocol](../research/sound_matching/v21/PROTOCOL.md).
+The qualification below applies to 2.0.0.
 
 Implementation and the frozen numerical study completed on 2026-09-22. Actual
 listening review remains an open acceptance gate. This record distinguishes

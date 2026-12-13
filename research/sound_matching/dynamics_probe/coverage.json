@@ -1,0 +1,160 @@
+{
+  "baseline": {
+    "cases": 48,
+    "cases_sha256": "48f951d978aaa183ff0b7ca8f152a0ac1f9251457cd22729ba7fdf12e775b48e",
+    "restorations": 39,
+    "improvements_with_neighbors_pending": 195,
+    "runs_with_trial": {
+      "notes_cents": 48,
+      "waveform": 47,
+      "brightness_hz": 46,
+      "attack_ms": 34,
+      "decay_ms": 6,
+      "sustain_db": 1,
+      "release_ms": 0,
+      "gain_db": 0
+    },
+    "trials": {
+      "notes_cents": 710,
+      "waveform": 409,
+      "brightness_hz": 175,
+      "attack_ms": 86,
+      "decay_ms": 10,
+      "sustain_db": 2,
+      "release_ms": 0,
+      "gain_db": 0
+    },
+    "trials_reusing_initial_or_learned_values": {
+      "notes_cents": 0,
+      "waveform": 116,
+      "brightness_hz": 6,
+      "attack_ms": 2,
+      "decay_ms": 0,
+      "sustain_db": 1,
+      "release_ms": 0,
+      "gain_db": 0
+    },
+    "missed_runs": []
+  },
+  "rank": {
+    "cases": 48,
+    "cases_sha256": "48f951d978aaa183ff0b7ca8f152a0ac1f9251457cd22729ba7fdf12e775b48e",
+    "restorations": 40,
+    "improvements_with_neighbors_pending": 216,
+    "runs_with_trial": {
+      "notes_cents": 48,
+      "waveform": 47,
+      "brightness_hz": 45,
+      "attack_ms": 31,
+      "decay_ms": 7,
+      "sustain_db": 2,
+      "release_ms": 0,
+      "gain_db": 0
+    },
+    "trials": {
+      "notes_cents": 751,
+      "waveform": 389,
+      "brightness_hz": 167,
+      "attack_ms": 73,
+      "decay_ms": 10,
+      "sustain_db": 2,
+      "release_ms": 0,
+      "gain_db": 0
+    },
+    "trials_reusing_initial_or_learned_values": {
+      "notes_cents": 0,
+      "waveform": 119,
+      "brightness_hz": 7,
+      "attack_ms": 0,
+      "decay_ms": 0,
+      "sustain_db": 1,
+      "release_ms": 0,
+      "gain_db": 0
+    },
+    "missed_runs": [
+      [
+        "ordinary-saw-single-2",
+        "sustain_db"
+      ]
+    ]
+  },
+  "32": {
+    "cases": 24,
+    "cases_sha256": "0630aa5385d9863db768a4e9b2f82f09627a0c57db9d555d46fea387f84b2d4d",
+    "restorations": 22,
+    "improvements_with_neighbors_pending": 162,
+    "runs_with_trial": {
+      "notes_cents": 24,
+      "waveform": 24,
+      "brightness_hz": 22,
+      "attack_ms": 15,
+      "decay_ms": 5,
+      "sustain_db": 0,
+      "release_ms": 0,
+      "gain_db": 0
+    },
+    "trials": {
+      "notes_cents": 402,
+      "waveform": 175,
+      "brightness_hz": 70,
+      "attack_ms": 40,
+      "decay_ms": 9,
+      "sustain_db": 0,
+      "release_ms": 0,
+      "gain_db": 0
+    },
+    "trials_reusing_initial_or_learned_values": {
+      "notes_cents": 19,
+      "waveform": 49,
+      "brightness_hz": 4,
+      "attack_ms": 0,
+      "decay_ms": 0,
+      "sustain_db": 0,
+      "release_ms": 0,
+      "gain_db": 0
+    },
+    "missed_runs": [
+      [
+        "chord-02",
+        "waveform"
+      ]
+    ]
+  },
+  "128": {
+    "cases": 24,
+    "cases_sha256": "0630aa5385d9863db768a4e9b2f82f09627a0c57db9d555d46fea387f84b2d4d",
+    "restorations": 20,
+    "improvements_with_neighbors_pending": 406,
+    "runs_with_trial": {
+      "notes_cents": 24,
+      "waveform": 24,
+      "brightness_hz": 24,
+      "attack_ms": 24,
+      "decay_ms": 21,
+      "sustain_db": 14,
+      "release_ms": 9,
+      "gain_db": 7
+    },
+    "trials": {
+      "notes_cents": 1235,
+      "waveform": 813,
+      "brightness_hz": 411,
+      "attack_ms": 294,
+      "decay_ms": 150,
+      "sustain_db": 56,
+      "release_ms": 27,
+      "gain_db": 14
+    },
+    "trials_reusing_initial_or_learned_values": {
+      "notes_cents": 63,
+      "waveform": 259,
+      "brightness_hz": 70,
+      "attack_ms": 11,
+      "decay_ms": 5,
+      "sustain_db": 8,
+      "release_ms": 1,
+      "gain_db": 2
+    },
+    "missed_runs": []
+  }
+}

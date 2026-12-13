@@ -291,7 +291,7 @@ def evaluate_bundle(
                 "export_cache_hits": 0,
             }
             try:
-                target = cache.get(episode.target_patch)
+                target = cache.get(episode.target_patch, episode.performance_seed)
             except Exception as exc:
                 payload = {
                     "key": key,
@@ -308,7 +308,7 @@ def evaluate_bundle(
                 candidate = record.submitted_candidate
                 if candidate is not None:
                     export_renders, export_hits = cache.renders, cache.hits
-                    audio = cache.get(candidate.patch)
+                    audio = cache.get(candidate.patch, episode.performance_seed)
                     if audio_hash(audio) != candidate.audio_sha256:
                         raise ValueError("submitted export differs from candidate evidence")
                     exports += [
@@ -592,7 +592,7 @@ def summarize_bundle(path: Path, format: str = "text", *, allow_incomplete: bool
 def verify_replay(path: Path, *, allow_incomplete: bool = False) -> None:
     """Explicitly rerender committed scientific evidence, streaming one member."""
     from harpy.tasks.sound_match.objective import score
-    from harpy.tasks.sound_match.renderer import render
+    from harpy.tasks.sound_match.performance import render_episode
 
     path = Path(path)
     _, contract = _manifest(path)
@@ -601,11 +601,11 @@ def verify_replay(path: Path, *, allow_incomplete: bool = False) -> None:
             continue
         episode, _ = contract.member(index)
         record = EpisodeRecord.from_dict(payload["record"])
-        target = render(episode.target_patch)
+        target = render_episode(episode.target_patch, episode.performance_seed)
         if audio_hash(target) != record.target_audio_sha256:
             raise ValueError("replayed target differs from committed evidence")
         for candidate in record.candidates:
-            audio = render(candidate.patch)
+            audio = render_episode(candidate.patch, episode.performance_seed)
             if audio_hash(audio) != candidate.audio_sha256:
                 raise ValueError("replayed candidate differs from committed evidence")
             exact(score(target, audio), _plain(candidate.objective), "replayed objective")

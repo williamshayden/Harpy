@@ -13,7 +13,7 @@ from harpy.tasks.sound_match.models import ActorSpec, Observation, Propose, Subm
 from harpy.tasks.sound_match.objective import score
 from harpy.tasks.sound_match.patch import PARAMETER_BOUNDS, WAVEFORMS, Patch
 
-BUILTIN_ACTORS = ("fixed", "random-search", "pattern-search")
+BUILTIN_ACTORS = ("fixed", "random-search", "pattern-search", "dsp")
 
 
 class FixedActor:
@@ -142,11 +142,15 @@ class PatternSearchActor(_SearchActor):
         return Propose(self.queue.popleft(), model_calls=0)
 
 
-def builtin_actor_spec(name: str, seed: int = 0) -> ActorSpec:
+def builtin_actor_spec(name: str, seed: int = 0, *, variable: bool = False) -> ActorSpec:
     """Return a fresh-controller factory and explicit untrained baseline identity."""
     _integer(seed, "seed")
     if name not in BUILTIN_ACTORS:
         raise ValueError("Unknown sound-matching actor. Choose: " + ", ".join(BUILTIN_ACTORS))
+    if name == "dsp":
+        from harpy.tasks.sound_match.matchers import dsp_actor_spec
+
+        return dsp_actor_spec(variable=variable)
     factory = {
         "fixed": FixedActor,
         "random-search": lambda: RandomSearchActor(seed),

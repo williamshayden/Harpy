@@ -87,6 +87,7 @@ class EpisodeSpec:
     editable_fields: tuple[str, ...] = PATCH_FIELDS
     render_budget: int = 32
     decision_budget: int = 64
+    performance_seed: int | None = None
 
     def __post_init__(self) -> None:
         _name(self.episode_id, "episode_id")
@@ -108,6 +109,10 @@ class EpisodeSpec:
                 raise ValueError(f"target changes locked field {name}")
         _integer(self.render_budget, "render_budget", 1)
         _integer(self.decision_budget, "decision_budget", 1)
+        if self.performance_seed is not None and (
+            _integer(self.performance_seed, "performance_seed") >= 2**63
+        ):
+            raise ValueError("performance_seed must be a nonnegative 63-bit integer")
         object.__setattr__(self, "target_patch", target)
         object.__setattr__(self, "initial_patch", initial)
         object.__setattr__(self, "editable_fields", fields)
@@ -124,11 +129,21 @@ class EpisodeSpec:
             "editable_fields": list(self.editable_fields),
             "render_budget": self.render_budget,
             "decision_budget": self.decision_budget,
+            **(
+                {"performance_seed": self.performance_seed}
+                if self.performance_seed is not None
+                else {}
+            ),
         }
 
     @classmethod
     def from_dict(cls, value: object) -> EpisodeSpec:
-        document = dict(_object(value, set(cls.__dataclass_fields__)))
+        keys = set(cls.__dataclass_fields__)
+        if isinstance(value, Mapping) and "performance_seed" not in value:
+            keys.remove("performance_seed")
+        elif isinstance(value, Mapping) and value["performance_seed"] is None:
+            raise ValueError("Omit performance_seed for a fixed performance")
+        document = dict(_object(value, keys))
         for name in ("target_patch", "initial_patch"):
             document[name] = _patch(document[name])
         if not isinstance(document["editable_fields"], (list, tuple)):
@@ -178,7 +193,7 @@ class Observation:
     allowed_values: Mapping[str, object]
     sample_rate_hz: int = 48_000
     frame_count: int = 96_000
-    note_off_frame: int = 48_000
+    note_off_frame: int | None = 48_000
 
 
 @dataclass(frozen=True, slots=True)

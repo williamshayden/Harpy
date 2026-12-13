@@ -17,7 +17,7 @@ PITCH_BUILTINS = {
     "random",
     "reference",
 }
-SOUND_BUILTINS = {"fixed", "random-search", "pattern-search"}
+SOUND_BUILTINS = {"fixed", "random-search", "pattern-search", "dsp"}
 OPTION_NAMES = (
     "task",
     "suite",
@@ -48,14 +48,20 @@ def restore_arguments(args) -> None:
     ):
         raise ValueError("Resume requires a bundle created by this CLI operation")
     options = config["options"]
-    if set(options) != {name for name in OPTION_NAMES if hasattr(args, name)}:
+    if saved["task_id"] == "sound-match-v1":
+        options = {"performance_seed": None, **options}
+    expected_names = {name for name in OPTION_NAMES if hasattr(args, name)}
+    if saved["task_id"] == "sound-match-v1":
+        expected_names.add("performance_seed")
+    if set(options) != expected_names:
         raise ValueError("Saved CLI options are malformed")
     for name, value in options.items():
         expected = (
             bool
             if name == "trace"
             else int
-            if name in ("seed", "source_cents", "target_note_index", "nuisance_seed")
+            if name
+            in ("seed", "source_cents", "target_note_index", "nuisance_seed", "performance_seed")
             else str
         )
         if value is not None and type(value) is not expected:
@@ -83,6 +89,12 @@ def restore_arguments(args) -> None:
             if algorithm not in builtins:
                 raise ValueError("Unknown saved builtin actor algorithm")
             body = algorithm
+        elif kind == "reference" and args.task == "sound-match-v1":
+            from harpy.tasks.sound_match.registry import REFERENCE_ACTORS
+
+            if algorithm not in REFERENCE_ACTORS:
+                raise ValueError("Unknown saved sound reference")
+            body = algorithm
         elif kind == "artifact":
             if args.task != "sound-match-v1" and algorithm != "saved":
                 raise ValueError("Unknown saved pitch artifact algorithm")
@@ -93,7 +105,9 @@ def restore_arguments(args) -> None:
             if not isinstance(body, str) or not body:
                 raise ValueError("Saved actor locator must be a path string")
             if args.task == "sound-match-v1":
-                if algorithm not in ("inverse", "inverse-refine"):
+                from harpy.tasks.sound_match.registry import REFERENCE_ACTORS
+
+                if algorithm not in REFERENCE_ACTORS:
                     raise ValueError("Unknown saved sound actor algorithm")
                 body = f"{algorithm}:{body}"
         else:
@@ -107,27 +121,35 @@ def restore_arguments(args) -> None:
         args.actor = requests[0]
 
 
-def actor_requests(requests, *, task, device, seed=0):
+def actor_requests(requests, *, task, device, seed=0, variable=False):
     """Return executable specs, portable descriptors, and inert local locators."""
     specs, descriptors, locators = [], [], {}
     sound = task == "sound-match-v1"
+    if sound:
+        from harpy.tasks.sound_match.registry import REFERENCE_ACTORS, reference_actor_spec
+
+        prefixes = tuple(f"{a}:" for a in REFERENCE_ACTORS)
     for request in requests:
         label, body = request.split("=", 1) if "=" in request else (None, request)
         if not body or label == "":
             raise ValueError("An actor alias must use LABEL=PATH with both parts nonempty")
         if (
             sound
-            and label in ("inverse", "inverse-refine")
-            and not body.startswith(("inverse:", "inverse-refine:"))
+            and label in REFERENCE_ACTORS
+            and body not in REFERENCE_ACTORS
+            and not body.startswith(prefixes)
         ):
             body = f"{label}:{body}"
         builtins = SOUND_BUILTINS if sound else PITCH_BUILTINS
-        if body in builtins:
+        if sound and body in REFERENCE_ACTORS:
+            kind, algorithm, locator = "reference", body, None
+            spec = reference_actor_spec(algorithm, device=device, variable=variable)
+        elif body in builtins:
             kind, algorithm, locator = "builtin", body, None
             if sound:
                 from harpy.tasks.sound_match.actors import builtin_actor_spec
 
-                spec = builtin_actor_spec(body, seed=seed)
+                spec = builtin_actor_spec(body, seed=seed, variable=variable)
             else:
                 from harpy.cli import _actor
 
@@ -135,16 +157,14 @@ def actor_requests(requests, *, task, device, seed=0):
         else:
             kind = "artifact"
             algorithm = "inverse" if sound else "saved"
-            if sound and body.startswith(("inverse:", "inverse-refine:")):
+            if sound and body.startswith(prefixes):
                 algorithm, body = body.split(":", 1)
             if not body:
                 raise ValueError("An artifact actor requires a directory path")
             locator = str(Path(body).resolve())
             if sound:
-                from harpy.tasks.sound_match.inverse import inverse_actor_spec
-
-                spec = inverse_actor_spec(
-                    Path(locator), refine=algorithm == "inverse-refine", device=device
+                spec = reference_actor_spec(
+                    algorithm, Path(locator), device=device, variable=variable
                 )
             else:
                 from harpy.cli import _actor
@@ -165,7 +185,14 @@ def configuration(args, descriptors, *, dataset=None):
     return {
         "schema_id": CLI_SCHEMA,
         "operation": args.operation,
-        "options": {name: getattr(args, name) for name in OPTION_NAMES if hasattr(args, name)},
+        "options": {
+            **{name: getattr(args, name) for name in OPTION_NAMES if hasattr(args, name)},
+            **(
+                {"performance_seed": args.performance_seed}
+                if getattr(args, "performance_seed", None) is not None
+                else {}
+            ),
+        },
         "actors": descriptors,
         "dataset": dataset,
     }

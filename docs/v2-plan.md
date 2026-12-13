@@ -1,9 +1,8 @@
 # harPY v2 delivery and v1 cleanup plan
 
-> Current status, 2026-11-10: [v2.0.0 is published](https://github.com/williamshayden/Harpy/releases/tag/v2.0.0)
-> as an experimental prerelease; implementation, packaging and hosted base CI are
-> complete for that release. This checkout prepares the 2.0.1 documentation and
-> acceptance update. See [release notes](v2-release-notes.md), the original
+> [v2.0.0 was published](https://github.com/williamshayden/Harpy/releases/tag/v2.0.0)
+> as an experimental prerelease. This checkout prepares the [2.1 candidate](v2-candidate.md).
+> See [release notes](v2-release-notes.md), the original
 > [acceptance evidence](v2-acceptance.md), and the current
 > [listening review](v2-listening-review.md). Listening has been performed;
 > matching-quality concerns and formal acceptance remain under review.

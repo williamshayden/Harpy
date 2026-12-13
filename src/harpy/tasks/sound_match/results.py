@@ -34,6 +34,7 @@ from harpy.tasks.sound_match.models import (
 )
 from harpy.tasks.sound_match.objective import OBJECTIVE_ID, score
 from harpy.tasks.sound_match.patch import PATCH_SCHEMA_ID, Patch
+from harpy.tasks.sound_match.performance import render_episode
 from harpy.tasks.sound_match.renderer import FRAME_COUNT, RENDERER_ID, SAMPLE_RATE_HZ, render
 
 RESULT_SCHEMA_ID = "harpy.sound-match.result/1"
@@ -643,11 +644,11 @@ def verify_replay(result: ExperimentResult) -> None:
     episodes = {episode.episode_id: episode for episode in result.episodes}
     for record in result.records:
         episode = episodes[record.episode_id]
-        target = render(episode.target_patch)
+        target = render_episode(episode.target_patch, episode.performance_seed)
         if audio_hash(target) != record.target_audio_sha256:
             raise ValueError("target replay hash differs; use the recorded renderer/runtime")
         for candidate in record.candidates:
-            audio = render(candidate.patch)
+            audio = render_episode(candidate.patch, episode.performance_seed)
             if audio_hash(audio) != candidate.audio_sha256:
                 raise ValueError("candidate replay hash differs; use the recorded renderer/runtime")
             _equal(score(target, audio), candidate.objective, "replayed objective")
@@ -686,8 +687,8 @@ def _wav_payload_hash(content: bytes) -> str:
     return hashlib.sha256(payload).hexdigest()
 
 
-def _export_audio(patch: Patch, expected_hash: str) -> bytes:
-    audio = render(patch)
+def _export_audio(patch: Patch, expected_hash: str, seed: int | None = None) -> bytes:
+    audio = render(patch) if seed is None else render_episode(patch, seed)
     if audio_hash(audio) != expected_hash:
         raise ValueError("exported audio differs from recorded renderer evidence")
     return _wav_bytes(audio)
@@ -722,14 +723,15 @@ def save_result(result: ExperimentResult, output: Path) -> Path:
     for index, (episode, target) in enumerate(zip(result.episodes, result.targets, strict=True)):
         publish(
             f"audio/target-{index:04d}.wav",
-            _export_audio(episode.target_patch, target["audio_sha256"]),
+            _export_audio(episode.target_patch, target["audio_sha256"], episode.performance_seed),
         )
+    seeds = {e.episode_id: e.performance_seed for e in result.episodes}
     for index, record in enumerate(result.records):
         candidate = record.submitted_candidate
         if candidate is not None:
             publish(
                 f"audio/submitted-{index:04d}.wav",
-                _export_audio(candidate.patch, candidate.audio_sha256),
+                _export_audio(candidate.patch, candidate.audio_sha256, seeds[record.episode_id]),
             )
             publish(
                 f"patches/submitted-{index:04d}.json",

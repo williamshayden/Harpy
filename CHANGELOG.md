@@ -1,6 +1,15 @@
 # Release notes
 
-## 2.0.1 — Unreleased
+## 2.1.0rc1 — Candidate
+
+- Randomize onset, hold duration and initial oscillator phases reproducibly
+  with `--performance-seed`. Keep historical results replayable.
+- Train an iterative patch editor and a matched control that hears only
+  the starting patch. Package both models and their inverse initializer.
+- Compare signal processing and hybrid reconstruction with the original
+  search and learned controls. See the [candidate guide](docs/v2-candidate.md).
+
+### Documentation since 2.0.0
 
 - Update current documentation with the published v2 downloads, completed hosted
   base CI, and a separate listening-review record. Preserve the original study,
