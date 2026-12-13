@@ -1,9 +1,8 @@
 # Learning to edit a synth patch
 
-The question is whether an editor can make a better second, third or later
-choice by hearing the patch it just proposed. Both editors start with the
-same [inverse model](v2-inverse.md). One listens after each edit. The other
-plans edits without hearing their results.
+Can a model improve its next edit by hearing the patch it just proposed?
+Both editors start with the same [inverse model](v2-inverse.md). One listens
+after each edit. The other plans edits without hearing their results.
 
 ## Try both editors
 
@@ -18,6 +17,11 @@ harpy evaluate --task sound-match-v1 --suite chord-smoke \
   --output runs/editor-comparison
 harpy summarize runs/editor-comparison --verify-replay
 ```
+
+This checkout includes the variable-performance training pair for optimizer
+seed 0. By default, the evaluation command uses fixed timing. To test an
+unfamiliar performance, repeat the evaluation with `--performance-seed 731`
+and a new output directory. Both editors hear the same performance per case.
 
 The [listening guide](v2-getting-started.md) shows how to find the target,
 submitted audio and editable patch. Listen for pitch, waveform character,
@@ -105,6 +109,11 @@ before its eight measured edits. Both final policies use the resulting
 Fixed training preserves the original zero-phase one-second hold. In the
 variable run, each target gets a reproducible onset, hold and oscillator
 phases from the [performance generator](../src/harpy/tasks/sound_match/performance.py).
+Onsets range from 0 to 150 ms and holds from 760 to 1,090 ms. Each voice
+starts at a random phase. For training example index `i` (zero-based), the
+first four bytes of SHA-256 over the UTF-8 string
+`harpy-editor-performance-v1/{performance_seed}/{i}`, interpreted as an
+unsigned big-endian integer, seed the performance generator.
 The target, starting patch and every candidate in both traces share that
 performance. The seed selects the performance, independently of the optimizer
 seed. These are controlled two-second synth clips with known voice count.

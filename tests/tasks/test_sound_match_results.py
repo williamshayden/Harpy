@@ -146,7 +146,8 @@ def test_save_is_create_only_and_incomplete_export_is_not_loadable(tmp_path, res
         save_result(result, output)
     assert (output / "manifest.json").read_bytes() == manifest_before
 
-    def fail(patch, expected):
+    def fail(patch, expected, seed):
+        assert seed is None
         raise ValueError("export failed")
 
     monkeypatch.setattr(results_module, "_export_audio", fail)
@@ -172,13 +173,19 @@ def test_completion_and_membership_are_required(tmp_path, result):
         load_result(output)
 
 
-def test_verify_replay_rejects_changed_audio_evidence(result, monkeypatch):
-    original = results_module.render
+@pytest.mark.parametrize("seed", [None, 0, 573])
+def test_verify_replay_rejects_changed_audio_evidence(result, monkeypatch, seed):
+    if seed is not None:
+        result = run(
+            replace(result.episodes[0], performance_seed=seed), builtin_actor_spec("fixed")
+        )
+    original = results_module.render_episode
 
-    def changed(patch):
-        return original(patch) * 0.5
+    def changed(patch, performance_seed):
+        assert performance_seed == seed
+        return original(patch, performance_seed) * 0.5
 
-    monkeypatch.setattr(results_module, "render", changed)
+    monkeypatch.setattr(results_module, "render_episode", changed)
     with pytest.raises(ValueError, match="target replay hash differs"):
         verify_replay(result)
 
